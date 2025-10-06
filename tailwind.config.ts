@@ -1,21 +1,5 @@
-import type { Config } from 'tailwindcss';
+// Tailwind CSS v4 uses CSS-based configuration in globals.css
+// This file is kept for compatibility with tools that expect it
+// The actual configuration is in src/app/globals.css using @theme directive
 
-const config: Config = {
-  content: [
-    './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
-    './src/components/**/*.{js,ts,jsx,tsx,mdx}',
-    './src/features/**/*.{js,ts,jsx,tsx,mdx}',
-    './src/app/**/*.{js,ts,jsx,tsx,mdx}',
-  ],
-  theme: {
-    extend: {
-      colors: {
-        background: 'var(--background)',
-        foreground: 'var(--foreground)',
-      },
-    },
-  },
-  plugins: [],
-};
-
-export default config;
+export default {};

@@ -46,7 +46,7 @@ export function loadAppConfig(): AppConfig {
     return appConfigSchema.parse(config);
   } catch (error) {
     if (error instanceof z.ZodError) {
-      console.error('Configuration validation failed:', error.errors);
+      console.error('Configuration validation failed:', error.issues);
       throw new Error('Invalid application configuration');
     }
     throw error;

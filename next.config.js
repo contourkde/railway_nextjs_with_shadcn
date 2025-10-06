@@ -3,8 +3,7 @@ const nextConfig = {
   // Enable React strict mode for better development experience
   reactStrictMode: true,
 
-  // Optimize production builds
-  swcMinify: true,
+  // Note: swcMinify is now enabled by default in Next.js 15 and has been removed
 
   // Configure environment variables that should be available on the client
   env: {

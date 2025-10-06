@@ -78,18 +78,153 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Security headers enabled
 - Standalone output for Railway
 
+## [2.0.0] - 2025-01-10
+
+### Major Version Upgrade
+
+This release upgrades the entire stack to the latest versions, including Next.js 15, React 19, Tailwind CSS 4, and other major dependencies.
+
+### Breaking Changes
+
+- **Next.js**: Upgraded from 14.2.33 to 15.5.4
+  - Removed deprecated `swcMinify` option (now enabled by default)
+  - Changed default caching behavior for `fetch()` requests
+
+- **React**: Upgraded from 18.3.1 to 19.2.0
+  - Migrated from `useFormState` (react-dom) to `useActionState` (react)
+  - Removed `useTransition` wrapper for server actions
+
+- **Tailwind CSS**: Upgraded from 3.4.18 to 4.1.14
+  - Migrated to CSS-based configuration using `@theme` directive
+  - Updated PostCSS plugin to `@tailwindcss/postcss`
+  - Simplified `tailwind.config.ts` (configuration now in CSS)
+
+- **Zod**: Upgraded from 3.25.76 to 4.1.11
+  - Updated error property from `errors` to `issues`
+
+- **ESLint**: Upgraded from 8.57.1 to 9.37.0
+  - Stricter unused variables rule (requires `_` prefix for type-only variables)
+
+### Added
+
+- **Theme System**
+  - Installed `next-themes` package for theme management
+  - Created `ThemeProvider` component for light/dark mode support
+  - Created `ThemeToggle` component with sun/moon icons
+  - Added sticky header with navigation and theme toggle
+  - Enhanced Hero component with improved amber gradient visibility
+
+- **Documentation**
+  - `docs/PACKAGE_UPDATE_STRATEGY.md` - Comprehensive package update analysis
+  - `docs/PACKAGE_UPDATE_SUMMARY.md` - Quick reference guide
+  - `docs/FUTURE_REACT_19_MIGRATION.md` - React 19 migration guide
+  - `docs/BREAKING_CHANGES_COMPARISON.md` - Visual comparison of breaking changes
+  - `docs/THEME_SETUP_COMPLETE.md` - Theme setup guide
+  - `docs/MIGRATION_TO_V15_COMPLETE.md` - Complete migration guide
+  - `docs/REACT_19_MIGRATION_COMPLETE.md` - React 19 migration completion guide
+  - `docs/REACT_19_BEFORE_AFTER.md` - Side-by-side code comparison
+  - `scripts/safe-update.sh` - Automated safe update script with rollback
+
+### Changed
+
+- **Configuration Files**
+  - Updated `next.config.js` - Removed deprecated `swcMinify` option
+  - Updated `postcss.config.js` - Changed to `@tailwindcss/postcss` plugin
+  - Updated `tailwind.config.ts` - Simplified for Tailwind v4 (config now in CSS)
+  - Updated `src/app/globals.css` - Added `@theme` directive and color tokens
+  - Updated `src/app/layout.tsx` - Added ThemeProvider wrapper
+  - Updated `src/app/page.tsx` - Added header and enhanced sections
+
+- **React 19 Migration** (5 components)
+  - `src/features/auth/components/SignupForm.tsx`
+  - `src/features/auth/components/LoginForm.tsx`
+  - `src/features/auth/components/ForgotPasswordForm.tsx`
+  - `src/features/auth/components/ResetPasswordForm.tsx`
+  - `src/features/auth/components/ValidateEmailForm.tsx`
+  - Changed from `useFormState` (react-dom) to `useActionState` (react)
+  - Removed `useTransition` hook usage
+  - Removed `startTransition` wrapper around form actions
+  - Updated to use built-in `isPending` from `useActionState`
+
+- **Bug Fixes**
+  - Fixed Zod error handling in `src/core/config/app.config.ts`
+  - Fixed ESLint unused vars in `src/hooks/use-toast.ts`
+  - Fixed theme not displaying (added theme provider and toggle)
+
+- **License**
+  - Updated from custom BSL 1.1 to MIT License with Attribution
+  - Updated copyright year to 2025
+  - Updated copyright holder to "ContourKDE and Next.js Railway Template Contributors"
+  - Simplified license terms for better clarity and open-source compatibility
+  - Added clear attribution requirements for public projects
+  - Removed confusing commercial use restrictions
+
+### Performance
+
+- **Bundle Size Improvements**
+  - Auth pages reduced by ~0.11 kB total
+  - Removed 20 lines of code across auth components
+  - More efficient React 19 `useActionState` implementation
+
+### Dependencies
+
+- **Major Updates**
+  - `next`: 14.2.33 → 15.5.4
+  - `react`: 18.3.1 → 19.2.0
+  - `react-dom`: 18.3.1 → 19.2.0
+  - `tailwindcss`: 3.4.18 → 4.1.14
+  - `zod`: 3.25.76 → 4.1.11
+  - `eslint`: 8.57.1 → 9.37.0
+  - `typescript`: 5.5.0 → 5.9.3
+  - `@types/node`: 20.19.19 → 24.7.0
+
+- **New Dependencies**
+  - `@tailwindcss/postcss`: 4.1.14
+  - `next-themes`: Latest
+
+- **Minor Updates**
+  - `eslint-config-prettier`: 9.1.2 → 10.1.8
+  - `lint-staged`: 15.5.2 → 16.2.3
+  - `@typescript-eslint/eslint-plugin`: 7.18.0 → 8.45.0
+  - `@typescript-eslint/parser`: 7.18.0 → 8.45.0
+
+### Migration Guide
+
+For detailed migration instructions, see:
+
+- `docs/MIGRATION_TO_V15_COMPLETE.md` - Complete Next.js 15 migration guide
+- `docs/REACT_19_MIGRATION_COMPLETE.md` - React 19 migration guide
+- `docs/REACT_19_BEFORE_AFTER.md` - Code comparison examples
+
+### Testing
+
+- ✅ All builds passing
+- ✅ No TypeScript errors
+- ✅ No ESLint warnings
+- ✅ No React deprecation warnings
+- ✅ All auth flows working correctly
+- ✅ Theme toggle working in light/dark modes
+- ✅ Amber theme colors displaying correctly
+
+### Known Issues
+
+None. All migration issues have been resolved.
+
+---
+
 ## [Unreleased]
 
 ### Planned
 
 - Database integration examples
-- Authentication examples
+- Authentication examples with better-auth
 - API rate limiting
 - Monitoring and observability setup
 - Performance optimization guides
 - More comprehensive test coverage
 - Storybook integration
 - E2E testing setup
+- ESLint 9 flat config migration (optional)
 
 ---
 

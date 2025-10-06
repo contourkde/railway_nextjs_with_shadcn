@@ -1,233 +1,397 @@
 # Next.js Railway Template
 
-Production-ready Next.js starter with clean architecture, full TypeScript support, and zero-config Railway deployment.
+**Production-ready Next.js starter with Screaming Architecture, Server Actions, and zero-config Railway deployment.**
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/gJOG0o?referralCode=fvqeo8&utm_medium=integration&utm_source=template&utm_campaign=generic)
 
+![Next.js](https://img.shields.io/badge/Next.js-14-black?style=flat-square&logo=next.js)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.5-blue?style=flat-square&logo=typescript)
+![License](https://img.shields.io/badge/License-MIT%20with%20Attribution-green?style=flat-square)
+
 ---
 
-## Why This Template?
+## 🎯 What Makes This Different?
 
-**Most Next.js templates give you a framework. This one gives you a foundation.**
+**Most templates give you a framework. This gives you a foundation.**
 
-While other templates focus on adding every possible feature, this template focuses on what actually matters for production applications:
+This isn't another bloated starter with every possible feature. It's a **battle-tested architecture** that:
 
-- **Clean Architecture** - Code organized by what it does, not by framework conventions
-- **Railway-Native** - Deploys perfectly on Railway without configuration headaches
-- **Type-Safe Everything** - Runtime validation that matches your TypeScript types
-- **Battle-Tested Patterns** - Proven architecture that scales from MVP to production
-- **Zero Bloat** - Only what you need, nothing you don't
+- ✅ **Screams what it does** - Business logic organized by domain, not technical layers
+- ✅ **Uses modern patterns** - Server Actions instead of API routes
+- ✅ **Deploys perfectly** - Railway-native with health checks and graceful shutdown
+- ✅ **Validates everything** - Runtime type safety with Zod
+- ✅ **Looks professional** - Amber Minimal theme with shadcn/ui
+- ✅ **Ready for better-auth** - Architecture designed for easy migration
 
-## What You Get
+## 🚀 Quick Start
 
-### Architecture That Makes Sense
+### One-Click Deploy
+
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/gJOG0o?referralCode=fvqeo8&utm_medium=integration&utm_source=template&utm_campaign=generic)
+
+### Local Development
+
+```bash
+# Clone the repository
+git clone https://github.com/contourkde/nextjs_best_practices.git
+cd nextjs_best_practices
+
+# Install dependencies
+npm install
+
+# Run development server
+npm run dev
+```
+
+Visit [http://localhost:3000](http://localhost:3000) to see your app.
+
+## 📁 Project Structure
 
 ```
 src/
-├── features/          # Your business logic, organized by capability
-├── core/             # Shared rules and types
-├── infrastructure/   # External services (databases, APIs)
-└── app/              # Next.js routing layer
+├── app/                          # Next.js App Router
+│   ├── (auth)/                   # Auth pages (signup, login, etc.)
+│   ├── dashboard/                # Protected dashboard
+│   ├── api/
+│   │   ├── health/              # Railway health checks
+│   │   └── system/              # System monitoring
+│   └── layout.tsx               # Root layout with theme
+│
+├── features/                     # Business logic by domain
+│   ├── auth/                    # Authentication feature
+│   │   ├── actions/             # Server actions (NO API routes!)
+│   │   │   ├── signup.action.ts
+│   │   │   ├── login.action.ts
+│   │   │   ├── forgot-password.action.ts
+│   │   │   ├── reset-password.action.ts
+│   │   │   └── validate-email.action.ts
+│   │   ├── components/          # Auth UI components
+│   │   ├── lib/                 # Auth utilities (password hashing)
+│   │   └── types/               # Zod schemas & TypeScript types
+│   │
+│   ├── dashboard/               # Dashboard feature
+│   ├── home/                    # Homepage feature
+│   └── health/                  # Health check feature
+│
+├── components/
+│   └── ui/                      # shadcn/ui components (Amber theme)
+│
+├── core/                        # Shared business rules
+│   ├── config/                  # Environment validation
+│   └── types/                   # Shared types
+│
+└── infrastructure/              # External services
+    └── logging/                 # Logging utilities
 ```
 
-Your project structure tells you what the app does at a glance. No more hunting through `components/` or `utils/` folders.
+## ✨ Key Features
 
-### Railway Deployment That Just Works
+### 🏗️ Screaming Architecture
 
-- Health checks configured correctly
-- Environment variables validated at startup
-- Graceful shutdown handling
-- Production logging built-in
-- No mysterious deployment failures
+Your folder structure tells you **what the app does**, not what framework it uses:
 
-### Type Safety You Can Trust
+- `features/auth/` - "This app has authentication"
+- `features/dashboard/` - "This app has a dashboard"
+- `features/home/` - "This app has a homepage"
+
+No more hunting through `components/`, `utils/`, or `lib/` folders.
+
+### ⚡ Modern Server Actions
+
+**Zero API routes for authentication.** Everything uses Next.js 15 server actions:
 
 ```typescript
-// Configuration validated at runtime
+// ❌ OLD WAY: API Routes
+const response = await fetch('/api/auth/signup', {
+  method: 'POST',
+  body: JSON.stringify(data),
+});
+
+// ✅ NEW WAY: Server Actions
+import { signupAction } from '@/features/auth/actions';
+
+const [state, formAction] = useFormState(signupAction, null);
+```
+
+**Benefits:**
+
+- Type-safe by default
+- No network overhead
+- Better performance
+- Simpler code
+- Progressive enhancement
+
+### 🎨 Beautiful Amber Theme
+
+Pre-configured with the **Amber Minimal** theme from [tweakcn](https://tweakcn.com):
+
+- Warm amber/orange primary color
+- Professional light & dark modes
+- All shadcn/ui components themed
+- Consistent design system
+
+### 🔒 Complete Authentication
+
+All auth flows included with server actions:
+
+- ✅ **Signup** - Email/password registration
+- ✅ **Login** - Secure authentication (demo: `demo@example.com` / `password123`)
+- ✅ **Forgot Password** - Password reset flow
+- ✅ **Reset Password** - Token-based password reset
+- ✅ **Email Verification** - Email validation (demo code: `123456`)
+
+**Features:**
+
+- Client + server validation with Zod
+- Password hashing with bcrypt
+- Toast notifications
+- Loading states
+- Error handling
+- Auto-redirects
+
+### 🚂 Railway-Native Deployment
+
+Deploys perfectly on Railway with:
+
+- ✅ Health check endpoint (`/api/health`)
+- ✅ System monitoring (`/api/system`)
+- ✅ Environment validation at startup
+- ✅ Graceful shutdown (SIGTERM handling)
+- ✅ Production logging
+- ✅ Zero configuration needed
+
+### 🛡️ Type Safety Everywhere
+
+```typescript
+// Environment variables validated at startup
 const config = loadAppConfig(); // Throws if invalid
+
+// Forms validated on client AND server
+const schema = signupSchema; // Single source of truth
 
 // API responses are type-safe
 const health: HealthCheckResponse = await HealthService.check();
 ```
 
-Zod schemas ensure your runtime data matches your TypeScript types. No more `any` types or runtime surprises.
-
-### Developer Experience That Doesn't Get In Your Way
-
-- **ESLint + Prettier** - Configured, not overwhelming
-- **Jest + Testing Library** - Examples included, not mandated
-- **Git Hooks** - Catch issues before they hit CI
-- **VS Code Settings** - Optimized, not opinionated
-
-## Quick Start
-
-### Deploy Now (2 minutes)
-
-1. Click the Railway button above
-2. Set your app name (optional)
-3. Deploy
-
-That's it. Your app is live with health checks, monitoring, and automatic deployments.
-
-### Develop Locally (5 minutes)
+## 🧪 Testing
 
 ```bash
-# Clone and install
-git clone <your-repo>
-cd <your-repo>
-npm install
+# Run all tests
+npm test
 
-# Start developing
-npm run dev
+# Watch mode
+npm run test:watch
+
+# Coverage report
+npm run test:coverage
 ```
 
-Open [http://localhost:3000](http://localhost:3000) - you're ready to build.
+## 📚 Documentation
 
-## What Makes This Different
-
-### vs. create-next-app
-
-**create-next-app** gives you a blank canvas.
-
-**This template** gives you:
-
-- Production-ready architecture
-- Railway deployment configuration
-- Health check endpoints
-- Environment validation
-- Testing setup
-- CI/CD pipeline
-
-### vs. Feature-Heavy Templates
-
-**Most templates** include authentication, databases, payment processing, and everything else.
-
-**This template** gives you:
-
-- Clean foundation to build on
-- Patterns to follow, not features to remove
-- Architecture that scales with your needs
-- Freedom to choose your own tools
-
-### vs. DIY Setup
-
-**Building from scratch** takes days of configuration.
-
-**This template** gives you:
-
-- Hours of setup compressed into one click
-- Proven patterns from production apps
-- Documentation that explains the why, not just the what
-- Confidence that it works on Railway
-
-## Core Features
-
-### Health Monitoring
-
-```bash
-GET /api/health
-```
-
-Returns application health status. Railway uses this to ensure your app is running correctly.
-
-### System Information
-
-```bash
-GET /api/system
-```
-
-Detailed runtime information for debugging and monitoring.
-
-### Environment Validation
-
-Startup fails fast if configuration is invalid. No more discovering missing environment variables in production.
-
-### Graceful Shutdown
-
-Handles SIGTERM correctly for zero-downtime deployments on Railway.
-
-## Built With
-
-- **Next.js 14** - React framework with App Router
-- **TypeScript 5.5** - Type safety throughout
-- **Tailwind CSS 3.4** - Utility-first styling
-- **Zod** - Runtime type validation
-- **Jest** - Testing framework
-
-## Documentation
+### Getting Started
 
 - **[Setup Guide](docs/SETUP.md)** - Detailed setup instructions
-- **[Architecture](docs/ARCHITECTURE.md)** - How and why it's structured this way
-- **[Deployment](docs/DEPLOYMENT.md)** - Railway deployment guide
 - **[Quick Reference](docs/QUICK_REFERENCE.md)** - Common commands and tasks
+- **[Deployment Guide](docs/DEPLOYMENT.md)** - Railway deployment guide
 
-## Common Tasks
+### Architecture & Patterns
 
-```bash
-# Development
-npm run dev              # Start dev server
-npm run build            # Build for production
-npm start                # Run production build
+- **[Architecture Overview](docs/ARCHITECTURE.md)** - Why it's structured this way
+- **[Server Actions Guide](docs/SERVER_ACTIONS_GUIDE.md)** - Complete server actions guide
+- **[Server Actions Quick Start](docs/SERVER_ACTIONS_QUICK_START.md)** - Quick reference
+- **[Architecture Update](docs/ARCHITECTURE_UPDATE.md)** - Latest improvements
 
-# Code Quality
-npm run lint             # Check code quality
-npm run format           # Format code
-npm run type-check       # Check TypeScript
+### Migration & Cleanup
 
-# Testing
-npm test                 # Run tests
-npm run test:watch       # Run tests in watch mode
-npm run test:coverage    # Generate coverage report
-```
+- **[API Routes Cleanup](docs/API_ROUTES_CLEANUP_GUIDE.md)** - API routes vs server actions
+- **[Theme & Migration Summary](docs/THEME_AND_MIGRATION_SUMMARY.md)** - Complete migration summary
+- **[Migration Checklist](docs/MIGRATION_CHECKLIST.md)** - Step-by-step guide
+- **[Implementation Summary](docs/IMPLEMENTATION_SUMMARY_SERVER_ACTIONS.md)** - Detailed implementation
 
-## Adding Your First Feature
+## 🔧 Built With
 
-1. **Create feature directory:**
+| Technology          | Purpose                         | Version    |
+| ------------------- | ------------------------------- | ---------- |
+| **Next.js**         | React framework with App Router | 14.2       |
+| **TypeScript**      | Type safety                     | 5.5        |
+| **Tailwind CSS**    | Utility-first styling           | 3.4        |
+| **shadcn/ui**       | Component library               | Latest     |
+| **Zod**             | Runtime validation              | Latest     |
+| **React Hook Form** | Form validation                 | Latest     |
+| **Server Actions**  | Data mutations                  | Next.js 15 |
+| **bcryptjs**        | Password hashing                | Latest     |
+| **Sonner**          | Toast notifications             | Latest     |
 
-```bash
-mkdir -p src/features/my-feature/{components,__tests__}
-```
+## 🎓 Learn the Patterns
 
-2. **Implement your service:**
+### Server Actions Pattern
 
-```typescript
-// src/features/my-feature/my-feature.service.ts
-export class MyFeatureService {
-  static async doSomething() {
-    // Your business logic
-  }
-}
-```
+All auth forms follow this pattern:
 
-3. **Create API route:**
+1. **Shared Schema** - Single Zod schema for validation
+2. **Server Action** - Server-side logic with `'use server'`
+3. **Client Form** - React Hook Form + useFormState
+4. **Toast Feedback** - Success/error notifications
 
-```typescript
-// src/app/api/my-feature/route.ts
-import { MyFeatureService } from '@/features/my-feature/my-feature.service';
-
-export async function GET() {
-  const result = await MyFeatureService.doSomething();
-  return Response.json(result);
-}
-```
-
-4. **Write tests:**
+Example:
 
 ```typescript
-// src/features/my-feature/__tests__/my-feature.service.test.ts
-describe('MyFeatureService', () => {
-  it('should work', () => {
-    // Your tests
+// 1. Schema (src/features/auth/types/auth.types.ts)
+export const signupSchema = z.object({
+  email: z.string().email(),
+  password: z.string().min(8),
+  confirmPassword: z.string(),
+}).refine((data) => data.password === data.confirmPassword);
+
+// 2. Server Action (src/features/auth/actions/signup.action.ts)
+'use server';
+
+export async function signupAction(
+  _prevState: SignupActionState | null,
+  formData: FormData
+): Promise<SignupActionState> {
+  const result = signupSchema.safeParse({
+    email: formData.get('email'),
+    password: formData.get('password'),
+    confirmPassword: formData.get('confirmPassword'),
   });
-});
+
+  if (!result.success) {
+    return { success: false, message: 'Validation failed', errors: result.error };
+  }
+
+  // Hash password, create user, etc.
+  return { success: true, message: 'Account created!' };
+}
+
+// 3. Client Form (src/features/auth/components/SignupForm.tsx)
+'use client';
+
+export function SignupForm() {
+  const [state, formAction] = useFormState(signupAction, null);
+  const [isPending, startTransition] = useTransition();
+
+  const onSubmit = (data) => {
+    const formData = new FormData();
+    formData.append('email', data.email);
+    formData.append('password', data.password);
+    formData.append('confirmPassword', data.confirmPassword);
+
+    startTransition(() => formAction(formData));
+  };
+
+  return <form onSubmit={handleSubmit(onSubmit)}>...</form>;
+}
 ```
 
-## License
+## 🔮 Better-Auth Ready
 
-MIT - Use it for anything, no attribution required.
+This architecture is **designed for easy migration** to [better-auth](https://www.better-auth.com/):
 
-## Support
+### Why This Helps
 
-- **Issues**: [GitHub Issues](https://github.com/your-username/your-repo/issues)
-- **Railway**: [Railway Discord](https://discord.gg/railway)
-- **Next.js**: [Next.js Documentation](https://nextjs.org/docs)
+1. **Pattern Alignment** - Better-auth uses server-side logic (like our server actions)
+2. **Reusable Schemas** - Your Zod schemas work with better-auth
+3. **Same Client Patterns** - Form components stay mostly the same
+4. **Easy Migration** - Just swap server actions for better-auth actions
+
+### Migration Path
+
+```typescript
+// Current (our server actions)
+import { signupAction } from '@/features/auth/actions';
+
+// Future (better-auth) - same pattern!
+import { signUp } from '@/lib/auth-client';
+```
+
+**Estimated migration time:** 2-4 hours
+
+**What you get:**
+
+- OAuth providers (Google, GitHub, etc.)
+- Session management
+- 2FA support
+- Email verification (built-in)
+- Password reset (built-in)
+
+## 🚀 Deployment
+
+### Railway (Recommended)
+
+1. Click the deploy button above
+2. Set environment variables (if needed)
+3. Deploy!
+
+Railway automatically:
+
+- Detects Next.js
+- Installs dependencies
+- Builds the app
+- Runs health checks
+- Handles zero-downtime deployments
+
+### Other Platforms
+
+This template works on any platform that supports Next.js:
+
+- **Vercel** - Native Next.js support
+- **Netlify** - Next.js runtime
+- **AWS** - Amplify or EC2
+- **Google Cloud** - Cloud Run
+- **Azure** - App Service
+
+## 🤝 Contributing
+
+Contributions are welcome! Please read our [Contributing Guide](CONTRIBUTING.md) first.
+
+### Development Workflow
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Make your changes
+4. Run tests (`npm test`)
+5. Commit your changes (`git commit -m 'Add amazing feature'`)
+6. Push to the branch (`git push origin feature/amazing-feature`)
+7. Open a Pull Request
+
+## 📝 License
+
+This project is licensed under the **MIT License with Attribution** - see the [LICENSE](LICENSE) file for details.
+
+**TL;DR:** You can use this for anything (including commercial projects), but please give credit to the original project.
+
+## 🙏 Acknowledgments
+
+- **Next.js Team** - For the amazing framework
+- **shadcn** - For the beautiful UI components
+- **Railway** - For the best deployment platform
+- **tweakcn** - For the Amber Minimal theme
+- **Community** - For all the feedback and contributions
+
+## 📞 Support
+
+- **Documentation** - Check the [docs](docs/) folder
+- **Issues** - [GitHub Issues](https://github.com/contourkde/nextjs_best_practices/issues)
+- **Discussions** - [GitHub Discussions](https://github.com/contourkde/nextjs_best_practices/discussions)
+
+## 🗺️ Roadmap
+
+- [ ] Add database integration examples (Prisma, Drizzle)
+- [ ] Better-auth integration guide
+- [ ] OAuth provider examples
+- [ ] 2FA implementation
+- [ ] Email service integration
+- [ ] Stripe payment integration example
+- [ ] Admin dashboard example
+- [ ] Multi-tenancy example
+
+## ⭐ Star History
+
+If this template helped you, please consider giving it a star! It helps others discover the project.
+
+---
+
+**Built with ❤️ by the community**
+
+**[Deploy Now](https://railway.com/deploy/gJOG0o?referralCode=fvqeo8&utm_medium=integration&utm_source=template&utm_campaign=generic)** | **[View Docs](docs/)** | **[Report Bug](https://github.com/contourkde/nextjs_best_practices/issues)** | **[Request Feature](https://github.com/contourkde/nextjs_best_practices/issues)**
