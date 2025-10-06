@@ -208,13 +208,19 @@ For detailed migration instructions, see:
 
 ### Bug Fixes (Railway Deployment)
 
-- **Railway Deployment Hanging Issue**
-  - Fixed `railway.json` start command from `node scripts/start-with-logging.js` to `node server.js`
-  - Updated `scripts/start-with-logging.js` to check multiple server paths (Railway vs local)
-  - Created `nixpacks.toml` for explicit Next.js 15 standalone build configuration
-  - Issue: Deployment was hanging after build because Railway expects `server.js` at app root
-  - Solution: Updated start command to match Next.js 15 standalone build structure
-  - Documentation: Added `docs/RAILWAY_DEPLOYMENT_FIX.md` with comprehensive troubleshooting guide
+- **Railway Deployment - server.js Not Found (CRITICAL FIX)**
+  - **Issue**: `Error: Cannot find module '/app/server.js'` causing deployment failures
+  - **Root Cause**: Railway's Nixpacks does NOT automatically copy Next.js standalone build to app root
+  - **Solution**: Updated `nixpacks.toml` to explicitly copy `.next/standalone/*` to `/app/` during build phase
+  - **Changes**:
+    - Updated `nixpacks.toml` build phase to copy standalone files to root
+    - Added commands to preserve static files and public folder
+    - Added debug output to verify server.js exists after build
+    - Fixed `railway.json` start command to use `node server.js`
+    - Updated `scripts/start-with-logging.js` to check multiple server paths
+  - **Documentation**:
+    - Added `docs/RAILWAY_DEPLOYMENT_FIX.md` - Initial troubleshooting guide
+    - Added `docs/RAILWAY_DEPLOYMENT_FIX_V2.md` - Complete fix with step-by-step explanation
 
 ### Known Issues
 

@@ -11,7 +11,21 @@ cmds = [
 
 [phases.build]
 cmds = [
-  'npm run build'
+  # Build the Next.js app
+  'npm run build',
+  # Debug: Show what was created
+  'echo "=== Checking build output ===" && ls -la .next/ && echo "=== Checking standalone ===" && ls -la .next/standalone/',
+  # Save the static files before copying standalone
+  'cp -r .next/static /tmp/next-static',
+  # Copy standalone build to current directory (this includes server.js)
+  'cp -r .next/standalone/* .',
+  'cp -r .next/standalone/.* . 2>/dev/null || true',
+  # Restore static files to .next/static
+  'mkdir -p .next && cp -r /tmp/next-static .next/static',
+  # Copy public folder to standalone location
+  'cp -r public . 2>/dev/null || true',
+  # Debug: Verify server.js exists
+  'echo "=== Verifying server.js ===" && ls -la server.js && echo "SUCCESS: server.js found" || echo "ERROR: server.js NOT FOUND"'
 ]
 
 [start]
