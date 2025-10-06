@@ -45,18 +45,33 @@ if (errors.length > 0) {
 const fs = require('fs');
 const path = require('path');
 
-const serverPath = path.join(__dirname, '..', '.next', 'standalone', 'server.js');
-console.log('Checking for standalone server at:', serverPath);
+// Next.js 15 standalone structure: .next/standalone/server.js (at project root in standalone)
+// When deployed, the standalone folder becomes the app root
+const possibleServerPaths = [
+  path.join(__dirname, '..', 'server.js'), // Railway copies standalone to root
+  path.join(__dirname, '..', '.next', 'standalone', 'server.js'), // Local build structure
+];
 
-if (!fs.existsSync(serverPath)) {
+let serverPath = null;
+for (const possiblePath of possibleServerPaths) {
+  console.log('Checking for standalone server at:', possiblePath);
+  if (fs.existsSync(possiblePath)) {
+    serverPath = possiblePath;
+    console.log('✓ Standalone server found at:', serverPath);
+    break;
+  }
+}
+
+if (!serverPath) {
   console.error('ERROR: Standalone server not found!');
-  console.error('Expected path:', serverPath);
+  console.error('Checked paths:');
+  possibleServerPaths.forEach((p) => console.error('  -', p));
   console.error('');
   console.error('Make sure next.config.js has: output: "standalone"');
+  console.error('Make sure the build completed successfully');
   process.exit(1);
 }
 
-console.log('✓ Standalone server found');
 console.log('');
 
 // Force Next.js to listen on all interfaces (0.0.0.0)

@@ -1,0 +1,19 @@
+# Nixpacks configuration for Next.js 15 Railway deployment
+# This ensures proper standalone build handling
+
+[phases.setup]
+nixPkgs = ['nodejs_18']
+
+[phases.install]
+cmds = [
+  'npm ci --include=dev'
+]
+
+[phases.build]
+cmds = [
+  'npm run build'
+]
+
+[start]
+cmd = 'node server.js'
+

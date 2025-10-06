@@ -206,9 +206,19 @@ For detailed migration instructions, see:
 - ✅ Theme toggle working in light/dark modes
 - ✅ Amber theme colors displaying correctly
 
+### Bug Fixes (Railway Deployment)
+
+- **Railway Deployment Hanging Issue**
+  - Fixed `railway.json` start command from `node scripts/start-with-logging.js` to `node server.js`
+  - Updated `scripts/start-with-logging.js` to check multiple server paths (Railway vs local)
+  - Created `nixpacks.toml` for explicit Next.js 15 standalone build configuration
+  - Issue: Deployment was hanging after build because Railway expects `server.js` at app root
+  - Solution: Updated start command to match Next.js 15 standalone build structure
+  - Documentation: Added `docs/RAILWAY_DEPLOYMENT_FIX.md` with comprehensive troubleshooting guide
+
 ### Known Issues
 
-None. All migration issues have been resolved.
+None. All migration and deployment issues have been resolved.
 
 ---
 
