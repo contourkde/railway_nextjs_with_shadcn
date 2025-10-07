@@ -86,9 +86,9 @@ The template includes `railway.json` configured for optimal Railway deployment:
     "buildCommand": "npm run build"
   },
   "deploy": {
-    "startCommand": "node .next/standalone/server.js",
+    "startCommand": "HOSTNAME=0.0.0.0 node .next/standalone/server.js",
     "healthcheckPath": "/api/health",
-    "healthcheckTimeout": 100,
+    "healthcheckTimeout": 300,
     "restartPolicyType": "ON_FAILURE",
     "restartPolicyMaxRetries": 10
   }
@@ -107,15 +107,16 @@ The template includes `railway.json` configured for optimal Railway deployment:
   - Generates optimized static and server files
   - Creates standalone output for Railway
 
-- **Start Command**: `node .next/standalone/server.js`
+- **Start Command**: `HOSTNAME=0.0.0.0 node .next/standalone/server.js`
   - Uses Next.js standalone output (configured in `next.config.js`)
+  - `HOSTNAME=0.0.0.0` ensures the server binds to all network interfaces (required for Railway health checks)
   - More efficient than `npm start`
   - Smaller deployment size
 
 - **Health Check**: `/api/health`
   - Railway pings this endpoint to verify the service is running
   - Returns 200 for healthy, 503 for unhealthy
-  - Configured timeout: 100 seconds
+  - Configured timeout: 300 seconds
 
 - **Restart Policy**: `ON_FAILURE` with 10 max retries
   - Automatically restarts the service if it crashes
