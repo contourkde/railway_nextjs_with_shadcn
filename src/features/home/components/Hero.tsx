@@ -40,7 +40,7 @@ export function Hero() {
       <div className="flex flex-wrap gap-4 justify-center mb-12">
         <Button asChild size="lg" className="text-base px-8">
           <a
-            href="https://railway.com/deploy/gJOG0o?referralCode=fvqeo8&utm_medium=integration&utm_source=template&utm_campaign=generic"
+            href="https://railway.com/deploy/VEA_Jf?referralCode=fvqeo8&utm_medium=integration&utm_source=template&utm_campaign=generic"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -51,7 +51,7 @@ export function Hero() {
 
         <Button asChild size="lg" variant="outline" className="text-base px-8">
           <a
-            href="https://github.com/contourkde/nextjs_best_practices"
+            href="https://github.com/contourkde/railway_nextjs_with_shadcn"
             target="_blank"
             rel="noopener noreferrer"
           >

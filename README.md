@@ -2,11 +2,15 @@
 
 **Production-ready Next.js starter with Screaming Architecture, Server Actions, and zero-config Railway deployment.**
 
-[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/gJOG0o?referralCode=fvqeo8&utm_medium=integration&utm_source=template&utm_campaign=generic)
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/nextjs-best-partices-boilerplate?referralCode=fvqeo8&utm_medium=integration&utm_source=template&utm_campaign=generic)
 
-![Next.js](https://img.shields.io/badge/Next.js-14-black?style=flat-square&logo=next.js)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.5-blue?style=flat-square&logo=typescript)
+![Next.js](https://img.shields.io/badge/Next.js-15.5.4-black?style=flat-square&logo=next.js)
+![React](https://img.shields.io/badge/React-19.2.0-blue?style=flat-square&logo=react)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.9.3-blue?style=flat-square&logo=typescript)
+![Railway](https://img.shields.io/badge/Railway-Ready-success?style=flat-square&logo=railway)
 ![License](https://img.shields.io/badge/License-MIT%20with%20Attribution-green?style=flat-square)
+
+> **🎉 October 2025 Update:** All Railway deployment issues resolved! Now fully compatible with Railway's Railpack builder. See [CHANGELOG.md](CHANGELOG.md) for details.
 
 ---
 
@@ -27,13 +31,13 @@ This isn't another bloated starter with every possible feature. It's a **battle-
 
 ### One-Click Deploy
 
-[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/gJOG0o?referralCode=fvqeo8&utm_medium=integration&utm_source=template&utm_campaign=generic)
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/nextjs-best-partices-boilerplate?referralCode=fvqeo8&utm_medium=integration&utm_source=template&utm_campaign=generic)
 
 ### Local Development
 
 ```bash
 # Clone the repository
-git clone https://github.com/contourkde/nextjs_best_practices.git
+git clone https://github.com/contourkde/railway_nextjs_with_shadcn
 cd nextjs_best_practices
 
 # Install dependencies
@@ -210,17 +214,19 @@ npm run test:coverage
 
 ## 🔧 Built With
 
-| Technology          | Purpose                         | Version    |
-| ------------------- | ------------------------------- | ---------- |
-| **Next.js**         | React framework with App Router | 14.2       |
-| **TypeScript**      | Type safety                     | 5.5        |
-| **Tailwind CSS**    | Utility-first styling           | 3.4        |
-| **shadcn/ui**       | Component library               | Latest     |
-| **Zod**             | Runtime validation              | Latest     |
-| **React Hook Form** | Form validation                 | Latest     |
-| **Server Actions**  | Data mutations                  | Next.js 15 |
-| **bcryptjs**        | Password hashing                | Latest     |
-| **Sonner**          | Toast notifications             | Latest     |
+| Technology          | Purpose                         | Version  |
+| ------------------- | ------------------------------- | -------- |
+| **Next.js**         | React framework with App Router | 15.5.4   |
+| **React**           | UI library                      | 19.2.0   |
+| **TypeScript**      | Type safety                     | 5.9.3    |
+| **Tailwind CSS**    | Utility-first styling           | 4.1.14   |
+| **shadcn/ui**       | Component library               | Latest   |
+| **Zod**             | Runtime validation              | 4.1.11   |
+| **React Hook Form** | Form validation                 | 7.64.0   |
+| **Server Actions**  | Data mutations                  | Built-in |
+| **bcryptjs**        | Password hashing                | 3.0.2    |
+| **Sonner**          | Toast notifications             | 2.0.7    |
+| **next-themes**     | Theme management                | 0.4.6    |
 
 ## 🎓 Learn the Patterns
 
@@ -319,17 +325,30 @@ import { signUp } from '@/lib/auth-client';
 
 ### Railway (Recommended)
 
+**✅ Fully Optimized for Railway Railpack Builder**
+
+This template is production-ready with all Railway deployment issues resolved:
+
 1. Click the deploy button above
 2. Set environment variables (if needed)
 3. Deploy!
 
 Railway automatically:
 
-- Detects Next.js
-- Installs dependencies
-- Builds the app
-- Runs health checks
-- Handles zero-downtime deployments
+- ✅ Uses Railpack builder (modern, optimized)
+- ✅ Detects Next.js and installs dependencies
+- ✅ Builds the app with static asset copying
+- ✅ Runs health checks on `/api/health`
+- ✅ Binds to `0.0.0.0` for container networking
+- ✅ Handles zero-downtime deployments
+
+**Recent Fixes (October 2025):**
+
+- Fixed server path for Railpack builder
+- Fixed health check failures with `HOSTNAME=0.0.0.0`
+- Fixed static files not being served (README showing instead of app)
+
+See [CHANGELOG.md](CHANGELOG.md) for detailed fix information.
 
 ### Other Platforms
 

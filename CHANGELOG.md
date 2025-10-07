@@ -206,25 +206,76 @@ For detailed migration instructions, see:
 - ✅ Theme toggle working in light/dark modes
 - ✅ Amber theme colors displaying correctly
 
-### Bug Fixes (Railway Deployment)
+### Bug Fixes (Railway Deployment) - October 2025
 
-- **Railway Deployment - server.js Not Found (CRITICAL FIX)**
-  - **Issue**: `Error: Cannot find module '/app/server.js'` causing deployment failures
-  - **Root Cause**: Railway's Nixpacks does NOT automatically copy Next.js standalone build to app root
-  - **Solution**: Updated `nixpacks.toml` to explicitly copy `.next/standalone/*` to `/app/` during build phase
-  - **Changes**:
-    - Updated `nixpacks.toml` build phase to copy standalone files to root
-    - Added commands to preserve static files and public folder
-    - Added debug output to verify server.js exists after build
-    - Fixed `railway.json` start command to use `node server.js`
-    - Updated `scripts/start-with-logging.js` to check multiple server paths
-  - **Documentation**:
-    - Added `docs/RAILWAY_DEPLOYMENT_FIX.md` - Initial troubleshooting guide
-    - Added `docs/RAILWAY_DEPLOYMENT_FIX_V2.md` - Complete fix with step-by-step explanation
+#### Issue #1: Server Path Error (FIXED)
+
+- **Issue**: `Error: Cannot find module '/app/server.js'` causing deployment failures
+- **Root Cause**: Railway switched to Railpack builder (new default), which ignores `nixpacks.toml` configuration
+- **Solution**:
+  - Updated `railway.json` start command from `node server.js` to `node .next/standalone/server.js`
+  - Removed deprecated `nixpacks.toml` file (no longer needed with Railpack)
+  - Aligned configuration with Railpack best practices
+- **Documentation**:
+  - Added `docs/RAILWAY_DEPLOYMENT_FIX_RAILPACK.md` - Railpack migration guide
+  - Added `DEPLOYMENT_FIX_SUMMARY.md` - Quick reference
+
+#### Issue #2: Health Check Failures (FIXED)
+
+- **Issue**: Health checks failing with "service unavailable" after server path fix
+- **Root Cause**: Next.js standalone server binding to container hostname instead of `0.0.0.0`
+- **Solution**:
+  - Added `HOSTNAME=0.0.0.0` to start command in `railway.json`
+  - Server now binds to all network interfaces, allowing Railway health checks to reach it
+  - Based on official Next.js standalone documentation
+- **Documentation**:
+  - Added `docs/RAILWAY_HEALTHCHECK_FIX.md` - Comprehensive health check troubleshooting guide
+  - Added `RAILWAY_HEALTHCHECK_COMPLETE.md` - Quick reference summary
+
+#### Issue #3: Static Files Not Served (FIXED)
+
+- **Issue**: Railway deployment showing README.md instead of Next.js application
+- **Root Cause**: Next.js standalone build doesn't copy `public` or `.next/static` folders by default (expects CDN)
+- **Solution**:
+  - Updated `package.json` build script to copy static assets after build
+  - Added `copy-standalone` script: `cp -r public .next/standalone/ && cp -r .next/static .next/standalone/.next/`
+  - Static files now available in standalone directory for Railway to serve
+- **Documentation**:
+  - Added `docs/RAILWAY_STATIC_FILES_FIX.md` - Comprehensive static files guide
+  - Added `RAILWAY_STATIC_FILES_COMPLETE.md` - Quick reference summary
+
+### Changes
+
+- **Configuration Files**
+  - Updated `railway.json`:
+    - Changed `startCommand` to `HOSTNAME=0.0.0.0 node .next/standalone/server.js`
+    - Kept health check configuration at `/api/health` with 300s timeout
+  - Updated `package.json`:
+    - Changed `build` script to `next build && npm run copy-standalone`
+    - Added `copy-standalone` script for static asset copying
+  - Removed `nixpacks.toml` (deprecated with Railpack)
+
+- **Testing**
+  - Added `scripts/test-railway-config.sh` - Automated configuration verification script
+  - Added `scripts/verify-railway-config.sh` - Configuration validation script
+
+- **Documentation**
+  - Updated `docs/DEPLOYMENT.md` - Added HOSTNAME configuration details
+  - Added comprehensive troubleshooting guides for all three deployment issues
+  - Added `FINAL_DEPLOYMENT_STATUS.md` - Complete deployment status and checklist
 
 ### Known Issues
 
 None. All migration and deployment issues have been resolved.
+
+### Verification
+
+- ✅ Local testing passes with standalone server
+- ✅ Server binds to `0.0.0.0:PORT` correctly
+- ✅ Health check endpoint responds with 200 OK
+- ✅ Static assets copied to standalone directory
+- ✅ Automated test scripts pass all checks
+- ✅ Ready for Railway production deployment
 
 ---
 
