@@ -2,7 +2,7 @@
 
 **Production-ready Next.js starter with Screaming Architecture, Server Actions, and zero-config Railway deployment.**
 
-[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/nextjs-best-partices-boilerplate?referralCode=fvqeo8&utm_medium=integration&utm_source=template&utm_campaign=generic)
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/nextjs-155-server-actions-with-shadcn?referralCode=fvqeo8&utm_medium=integration&utm_source=template&utm_campaign=generic)
 
 ![Next.js](https://img.shields.io/badge/Next.js-15.5.4-black?style=flat-square&logo=next.js)
 ![React](https://img.shields.io/badge/React-19.2.0-blue?style=flat-square&logo=react)
@@ -31,7 +31,7 @@ This isn't another bloated starter with every possible feature. It's a **battle-
 
 ### One-Click Deploy
 
-[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/nextjs-best-partices-boilerplate?referralCode=fvqeo8&utm_medium=integration&utm_source=template&utm_campaign=generic)
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/nextjs-155-server-actions-with-shadcn?referralCode=fvqeo8&utm_medium=integration&utm_source=template&utm_campaign=generic)
 
 ### Local Development
 
@@ -413,4 +413,4 @@ If this template helped you, please consider giving it a star! It helps others d
 
 **Built with ❤️ by the community**
 
-**[Deploy Now](https://railway.com/deploy/gJOG0o?referralCode=fvqeo8&utm_medium=integration&utm_source=template&utm_campaign=generic)** | **[View Docs](docs/)** | **[Report Bug](https://github.com/contourkde/nextjs_best_practices/issues)** | **[Request Feature](https://github.com/contourkde/nextjs_best_practices/issues)**
+**[Deploy Now](https://railway.com/deploy/nextjs-155-server-actions-with-shadcn?referralCode=fvqeo8&utm_medium=integration&utm_source=template&utm_campaign=generic)** | **[View Docs](docs/)** | **[Report Bug](https://github.com/contourkde/railway_nextjs_with_shadcn/issues)** | **[Request Feature](https://github.com/contourkde/railway_nextjs_with_shadcn/issues)**
